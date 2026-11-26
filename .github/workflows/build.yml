@@ -36,8 +36,11 @@ jobs:
             }
           }
           EOF
-          mkdir assets && cp file_00000000aa08820e9ab058093bed64cd.png assets/icon-only.png
-          npx capacitor-assets generate --android --iconBackgroundColor '#000000'
+          mkdir assets
+          cp file_00000000aa08820e9ab058093bed64cd.png assets/icon-only.png
+          cp file_00000000aa08820e9ab058093bed64cd.png assets/icon-foreground.png
+          cp file_00000000aa08820e9ab058093bed64cd.png assets/icon-background.png
+          npx capacitor-assets generate --android
           npx cap sync android
       - name: Compilar APK
         run: |
