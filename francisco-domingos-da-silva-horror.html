@@ -687,7 +687,7 @@ const mvd=Math.hypot(m.x-ox,m.y-oy);if(mvd>.002)m.fa=Math.atan2(m.y-oy,m.x-ox);m
 {const dd=Math.hypot(g.x-m.x,g.y-m.y);m.sk2=(m.sk2||0)+mvd;if(m.sk2>1.3){m.sk2=0;if(dd<14)nz(.14,180,(14-dd)/14*.9)}m.gt=(m.gt===undefined?3+Math.random()*5:m.gt)-dt;if(m.gt<=0){m.gt=6+Math.random()*7;if(dd<16)growl(Math.max(.1,(16-dd)/16*.7))}}
 if(Math.hypot(g.x-m.x,g.y-m.y)<.85&&m.kind!='sat'&&m.cd<=0&&!g.hid&&!(g.ghost>0)){m.cd=1.3;if(g.shield>0){m.stun=2;msg('O escudo de doce te protegeu!')}else{g.hp-=22;g.fl=.4;beep(90,.4,'sawtooth',.4);if(opt('vib')&&navigator.vibrate)navigator.vibrate(120)}}});
 if(g.hid){let c2=0;g.mons.forEach(m=>{if(Math.hypot(m.x-g.x,m.y-g.y)<1.1)c2=1});g.hf=c2?(g.hf||0)+dt:0;if(g.hf>6&&!g.hs){g.hf=0;exitL();g.hp-=22;g.fl=.4;msg('O monstro te achou no armário!')}}
-if(g.hp<=0&&!g.over){g.over=1;U.best=Math.max(U.best,g.room);sv();$('ovT').innerHTML='Você chegou até a Sala '+g.room+'.<br>Moedas ganhas: '+g.gain;setTimeout(()=>{G=null;LP++;p4over()},700)}
+if(g.hp<=0&&!g.over&&!(mp&&mpDie(g))){g.over=1;U.best=Math.max(U.best,g.room);sv();$('ovT').innerHTML='Você chegou até a Sala '+g.room+'.<br>Moedas ganhas: '+g.gain;setTimeout(()=>{G=null;LP++;p4over()},700)}
 if(mp&&(g.nt-=dt)<=0){g.nt=.12;const o={x:g.x,y:g.y,a:g.a,rn:g.rn||0,ac:g.pz?(g.pz.t=='g'?1:g.pz.t=='c'?2:0):0,fv:g.fv,hd:g.hid?1:0};if(isH){Object.assign(PL.H,o);cn.forEach(k=>netOk(k)&&k.send({t:'pl',p:PL}))}else if(netOk(hc))mpSend({t:'pos',...o})}
 heart(dt);hudU()}
 function heart(dt){const g=G;let d=99;g.mons.forEach(m=>d=Math.min(d,Math.hypot(m.x-g.x,m.y-g.y)));const p=Math.max(.3,Math.min(1.4,.28+d*.075)),fast=p<.55;
@@ -776,7 +776,7 @@ const pd=Math.max(.05,side?sdy-ddy:sdx-ddx);zb[x]=pd;const lh=h/pd,wx=(side?g.x+
 const lr=opt('lan'),s=Math.min(1,1.25/(1+pd*.2*fog))*(side?.8:1)*LT*(g.lt?.5+.5*Math.max(0,1-(k/(.6*lr+.45))**2):.12);{const wu=((wx%1)+1)%1;cx.drawImage(WT,wu*255|0,0,1,256,x,hz-lh/2,1,lh+.5);cx.fillStyle='rgba(0,0,0,'+(1-Math.min(1,s*1.15)).toFixed(3)+')';cx.fillRect(x,hz-lh/2-.5,1,lh+1.5)}
 if(Q>=1&&g.wd&&P5.lv<2){const ds=g.wd[mx+','+my+','+side+','+(side?sy:sx)];if(ds){const u=((side==0&&sx<0)||(side==1&&sy>0))?1-wx:wx;for(const q of ds){if(u>=q.u0&&u<q.u1){cx.globalAlpha=Math.min(1,s*1.8);cx.drawImage(q.c,((u-q.u0)/(q.u1-q.u0)*q.c.width)|0,0,1,q.c.height,x,hz-lh/2+lh*q.v0,1,lh*(q.v1-q.v0));cx.globalAlpha=1}}}}
 if(gf>=3){cx.fillStyle='#0006';for(let i=1;i<5;i++)cx.fillRect(x,hz-lh/2+lh*i/5,1,Math.max(1,lh*.02))}}
-const L=[...g.gens,...(g.fv?[]:g.pcs),...(g.fv?[]:[g.el]),...(g.st?[g.st]:[]),...g.lk,...g.dc,...g.items,...g.mons];if(mp)Object.keys(PL).forEach(k=>{const p=PL[k];if(k!=me&&p.x&&(p.fv||0)==g.fv){const S=SM[k]=SM[k]||{x:p.x,y:p.y,a:p.a};const ox2=S.x,oy2=S.y;netInterp(S,p);{const md=Math.hypot(S.x-ox2,S.y-oy2);S.ph=(S.ph||0)+md*9;S.mo=md>.003?(p.rn?2:1):0}L.push({t:'o',x:S.x,y:S.y,p,sm:S})}});
+const L=[...g.gens,...(g.fv?[]:g.pcs),...(g.fv?[]:[g.el]),...(g.st?[g.st]:[]),...g.lk,...g.dc,...g.items,...g.mons];if(mp)Object.keys(PL).forEach(k=>{const p=PL[k];if(k!=me&&p.x&&!p.dd&&(p.fv||0)==g.fv){const S=SM[k]=SM[k]||{x:p.x,y:p.y,a:p.a};const ox2=S.x,oy2=S.y;netInterp(S,p);{const md=Math.hypot(S.x-ox2,S.y-oy2);S.ph=(S.ph||0)+md*9;S.mo=md>.003?(p.rn?2:1):0}L.push({t:'o',x:S.x,y:S.y,p,sm:S})}});
 const iv=1/(px*dy-dx*py),R=[],P=(X,Y,z)=>{const rx=X-g.x,ry=Y-g.y,ty=Math.max(.12,iv*(-py*rx+px*ry)),tx=iv*(dy*rx-dx*ry);return[w/2*(1+tx/ty),hz+(.5-z)*h/ty,ty]};L.forEach(e=>{const rx=e.x-g.x,ry=e.y-g.y,tx=iv*(dy*rx-dx*ry),ty=iv*(-py*rx+px*ry);if(ty>.25)R.push([e,tx,ty])});R.sort((a,b)=>b[2]-a[2]);
 const q=opt('qua');R.forEach(([e,tx,ty])=>{const sx=w/2*(1+tx/ty),sz=h/ty*q;if(sx<-sz||sx>w+sz)return;if(P5.lv>=3&&e.t=='x'&&ty>4)return;if(zb[Math.max(0,Math.min(w-1,sx|0))]<ty)return;const by=hz+h/ty/2;cx.globalAlpha=Math.min(1,1/(1+ty*.15*fog))*(g.lt?.6+.4*Math.max(0,1-(tx/ty/(.6*opt('lan')+.45))**2):.15);
 if(e.t=='m'){dm(cx,sx,by,sz*1.5,e.stun<=0&&Math.hypot(e.x-g.x,e.y-g.y)<8,e,g.t,Q);}
@@ -1038,7 +1038,7 @@ var P2KS={jorge:1.15,lidia:1.05,eliete:.85,exp:1.4,sat:.5};
 function p2kind(seed,room){return MK[(mul(seed*7+room*13)()*5)|0]}
 
 // ---------- sincronização do multiplayer ----------
-function p2tgt(m){const g=G,s={x:g.x,y:g.y,hid:g.hid,me:1,k:'H'};if(!mp||!isH)return s;
+function p2tgt(m){const g=G,s={x:g.x,y:g.y,hid:g.hid||g.dead,me:1,k:'H'};if(!mp||!isH)return s;
 const all=[s];Object.keys(PL).forEach(k=>{if(k==me)return;const p=PL[k];if(!p||!p.x||(p.fv||0)!=g.fv)return;all.push({x:p.x,y:p.y,hid:p.hd?1:0,me:0,k})});
 if(all.length<2)return s;const alive=all.filter(t=>!t.hid);if(!alive.length)return s;
 const cur=alive.find(t=>t.k==m.tk);if(cur&&(m.tt=(m.tt||0)-1/60)>0&&Math.hypot(cur.x-m.x,cur.y-m.y)<14)return cur;
@@ -3333,14 +3333,16 @@ const marks=[];let ping=null,seen=null,low={},tries=0,wl=null,room=localStorage.
 setTimeout(()=>{if(typeof Peer=='undefined'){const s=document.createElement('script');s.src='https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js';document.head.appendChild(s)}},5000);
 if(room&&$('mn')&&!$('mn').value)$('mn').value=room;
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#mC,#mJ');if(t){room=$('mn').value.trim();try{localStorage.mp_room=room}catch(x){}}},true);
-{const _s=mpSend;mpSend=function(m){if(m.t=='pos'&&G)m.hp=G.hp|0;return _s(m)}}
+{const _s=mpSend;mpSend=function(m){if(m.t=='pos'&&G){m.hp=G.hp|0;m.dd=G.dead?1:0;if(G.dead)m.hd=1}return _s(m)}}
 {const _u=upd;upd=function(dt){if(mp&&isH&&G&&PL.H)PL.H.hp=G.hp|0;return _u(dt)}}
 function mark(d){marks.push(Object.assign({end:performance.now()+9000},d));beep(880,.12,'sine',.15)}
 {const _h=hnd;hnd=function(d,c){
  if(d.t=='png'&&c){c.send({t:'pgr',ts:d.ts});return}
  if(d.t=='pgr'){ping=Math.round(performance.now()-d.ts);return}
  if(d.t=='mk'){mark(d);msg(d.n+' marcou um lugar 📍');if(c&&isH)bcast(d,c);return}
- if(d.t=='pos'&&c&&PL[c.peer])PL[c.peer].hp=d.hp;
+ if(d.t=='pos'&&c&&PL[c.peer]){PL[c.peer].hp=d.hp;PL[c.peer].dd=d.dd;if(d.dd)PL[c.peer].hd=1}
+ if(d.t=='over'&&G&&!G.over){G.final=1;G.hp=0;return}
+ if(d.t=='dead'){addChat('Aviso',d.n+' caiu e agora está assistindo.');if(c&&isH)bcast(d,c);return}
  if(d.t=='chat'&&G&&/^📣/.test(d.m))msg(d.n+': '+d.m);
  return _h(d,c)}}
 const others=()=>Object.keys(PL).filter(k=>k!=me).map(k=>PL[k]);
@@ -3466,7 +3468,7 @@ setTimeout(check,3500)})();</script>
 /* ===== E-mail do jogo: novidades da atualização + avisos dos ADMs ===== */
 const BUILD='@@BUILD@@',VER=/^\d+$/.test(BUILD)?BUILD:'dev',ADM=['jorgetheplay','issacgames','nicolasplays'],HUB='tirfds-news-hub';
 const NOTES=[
-['Novidades desta atualização',['Monstros agora em 3D, com mais gore e muito mais macabros.','IA nova dos monstros: eles lembram onde te viram e procuram por perto.','Monstros não atravessam mais as paredes.','No multiplayer, os monstros dividem a perseguição entre todos os jogadores.','Câmera e movimento mais suaves.','Você só corre quando toca em Correr.','Login novo com senha, data de nascimento, foto de perfil e termos de uso.','Salvar e restaurar conta pelo arquivo "Sua Conta de FDASIL".','Multiplayer: mensagens rápidas, marcação de lugar, ping, vida da equipe e sincronização melhor.','Jogadores menores no multiplayer.','Vozes na Barraca de Almas: Jorge, Bárbara, Isaac e Marlon.','Chat de voz com pedido de permissão do microfone.','Aviso de atualização dentro do jogo.','Animações dos personagens refeitas: joelhos e cotovelos dobram, o corpo balança ao andar e correr, e eles respiram parados.','Novo E-mail no menu inicial, com as novidades de cada atualização e os avisos dos ADMs.']],
+['Novidades desta atualização',['Monstros agora em 3D, com mais gore e muito mais macabros.','IA nova dos monstros: eles lembram onde te viram e procuram por perto.','Monstros não atravessam mais as paredes.','No multiplayer, os monstros dividem a perseguição entre todos os jogadores.','Câmera e movimento mais suaves.','Você só corre quando toca em Correr.','Login novo com senha, data de nascimento, foto de perfil e termos de uso.','Salvar e restaurar conta pelo arquivo "Sua Conta de FDASIL".','Multiplayer: mensagens rápidas, marcação de lugar, ping, vida da equipe e sincronização melhor.','Jogadores menores no multiplayer.','Vozes na Barraca de Almas: Jorge, Bárbara, Isaac e Marlon.','Chat de voz com pedido de permissão do microfone.','Aviso de atualização dentro do jogo.','Multiplayer: quem morre agora vira espectador e acompanha os amigos; a partida só termina quando todos caem. Antes, se o dono da sala morresse, os monstros congelavam para todo mundo.','Animações dos personagens refeitas: joelhos e cotovelos dobram, o corpo balança ao andar e correr, e eles respiram parados.','Novo E-mail no menu inicial, com as novidades de cada atualização e os avisos dos ADMs.']],
 ['Bem-vindo ao Francisco Domingos da Silva: Horror',['Ligue os geradores, ache o código e fuja do monstro.','Aqui você vai receber as novidades de cada atualização e os avisos dos criadores.']]];
 const key='mailread';
 const mails=()=>{const a=[];NOTES.forEach((n,i)=>a.push({id:(i?'wel':'upd-'+VER),from:'Equipe do jogo',title:n[0]+(i?'':' (versão '+VER+')'),body:n[1],t:0,sys:1}));return((DB.mail||[]).concat(a))};
@@ -3495,5 +3497,16 @@ dk2=function(g,cx,by,s,c,lk){lk=lk||{t:0,b:0};const mo=lk.mo||0,ph=lk.ph||0,t=pe
  sw=Math.sin(ph),roll=mo?sw*(mo==2?.05:.028):Math.sin(t*.7)*.006,sx=mo?sw*.012*s:Math.sin(t*.45)*.004*s,
  br=1+Math.sin(t*2.2)*.006,sq=mo?1-Math.abs(Math.cos(ph))*(mo==2?.035:.018):br;
  g.save();g.translate(cx+sx,by);g.rotate(roll);g.scale(1+(1-sq)*.5,sq);g.translate(-cx,-by);try{return dk2o(g,cx,by,s,c,lk)}finally{g.restore()}};
+</script>
+<script>
+/* ===== multiplayer: quem morre vira espectador; a partida só acaba quando todos caem ===== */
+window.mpDie=function(g){if(g.final)return false;const others=Object.keys(PL).filter(k=>k!=me&&!PL[k].dd);if(g.dead)return true;if(!others.length){if(isH)bcast({t:'over'});return false}
+ g.dead=1;g.hp=1;g.ghost=1e9;g.hid=0;g.pz=null;try{pzx()}catch(e){}g.sta=0;mpSend({t:'dead',n:U.n});bcast({t:'dead',n:U.n});msg('Você caiu! Assistindo seus amigos...');if(isH)PL.H.dd=1;return true};
+{const _u=upd,_r=sc=>sc;let tk=0;upd=function(dt){const g=G;if(mp&&g&&isH)PL.H.dd=g.dead?1:0;
+ const r=_u(dt);if(mp&&g&&G===g&&g.dead&&!g.over){g.hp=1;g.tvx=g.tvy=0;const al=Object.keys(PL).filter(k=>k!=me&&!PL[k].dd&&PL[k].x);
+  if(al.length){const t=PL[al.includes(g.spk)?g.spk:(g.spk=al[0])];if((t.fv||0)!=g.fv&&g.F){g.fv=t.fv|0}g.x+=(t.x-g.x)*Math.min(1,dt*4);g.y+=(t.y-g.y)*Math.min(1,dt*4);g.a+=Math.atan2(Math.sin(t.a-g.a),Math.cos(t.a-g.a))*Math.min(1,dt*5)}}
+ if(mp&&isH&&g&&G===g&&g.dead&&!g.over&&(tk+=dt)>1){tk=0;if(!Object.keys(PL).some(k=>k!='H'&&!PL[k].dd)){bcast({t:'over'});g.final=1;g.hp=0}}
+ return r}}
+{const _i=inter;inter=function(){if(G&&G.dead)return;return _i.apply(this,arguments)}}
 </script>
 </body></html>
