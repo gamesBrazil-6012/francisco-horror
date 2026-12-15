@@ -714,7 +714,7 @@ g.rn=rn;moveFx(g,dt,rn);if(!rn){g.rt-=dt;if(g.rt<=0)g.sta=Math.min(c.st,g.sta+14
 if(g.pz){const p=g.pz;if(p.t=='g'){p.p+=p.d*p.sp*dt;if(p.p>1){p.p=1;p.d=-1}if(p.p<0){p.p=0;p.d=1}{const c=$('cr');if(c)c.style.left=p.p*100+'%'}}}
 g.mons.forEach(m=>{if(m.cd>0)m.cd-=dt;if(m.ig>0)m.ig-=dt;if(m.stun>0){m.stun-=dt;m.sp=0;return}
 const TP=p2tgt(m),d=Math.hypot(TP.x-m.x,TP.y-m.y),see=d<(g.lt?9:5)&&!TP.hid&&!(m.ig>0)&&(d<2.5||m.fa==null||Math.cos(Math.atan2(TP.y-m.y,TP.x-m.x)-m.fa)>-.2)&&los(m.x,m.y,TP.x,TP.y);let tx,ty,spd=Math.min(1.8+g.room*.12,3.7)*(P2KS[m.kind]||1);
-if(see){tx=TP.x;ty=TP.y;m.mode=1;m.ls={x:TP.x,y:TP.y};m.lt=9;m.ch=(m.ch||0)+dt;spd*=1+Math.min(.14,m.ch*.018)}else if(g.noise>0&&!g.hid&&!(g.inv9>0)&&!(m.ig>0)&&!((m.nzc=Math.max(0,(m.nzc||0)-dt))>0)){m.ch=0;tx=g.nx;ty=g.ny;spd*=1.1;if(Math.hypot(tx-m.x,ty-m.y)<1.4){g.noise=0;m.nzc=20}}else if(m.ls&&m.lt>0&&!(m.ig>0)){m.ch=0;m.lt-=dt;m.mode=0;if(Math.hypot(m.ls.x-m.x,m.ls.y-m.y)<.7){const nb=g.cells.filter(c=>Math.hypot(c[0]-m.ls.x,c[1]-m.ls.y)<6);if((m.sr=(m.sr||0)+1)>3||!nb.length)m.ls=null,m.sr=0;else{const c=nb[Math.random()*nb.length|0];m.ls={x:c[0]+.5,y:c[1]+.5}}}if(m.ls){tx=m.ls.x;ty=m.ls.y;spd*=.95}else{tx=m.tx;ty=m.ty;spd*=.7}}else{m.ch=0;if(--m.wt<=0||Math.hypot(m.tx-m.x,m.ty-m.y)<.6){const c2=g.cells[Math.random()*g.cells.length|0];m.tx=c2[0]+.5;m.ty=c2[1]+.5;m.wt=400}tx=m.tx;ty=m.ty;spd*=.7}
+if(see){window.nxSee&&nxSee(m,TP);tx=TP.x;ty=TP.y;m.mode=1;m.ls={x:TP.x,y:TP.y};m.lt=9;m.ch=(m.ch||0)+dt;spd*=1+Math.min(.14,m.ch*.018)}else if(g.noise>0&&!g.hid&&!(g.inv9>0)&&!(m.ig>0)&&!((m.nzc=Math.max(0,(m.nzc||0)-dt))>0)){m.ch=0;tx=g.nx;ty=g.ny;spd*=1.1;if(Math.hypot(tx-m.x,ty-m.y)<1.4){g.noise=0;m.nzc=20}}else if(m.ls&&m.lt>0&&!(m.ig>0)){m.ch=0;m.lt-=dt;m.mode=0;if(Math.hypot(m.ls.x-m.x,m.ls.y-m.y)<.7){const nb=g.cells.filter(c=>Math.hypot(c[0]-m.ls.x,c[1]-m.ls.y)<6);if((m.sr=(m.sr||0)+1)>3||!nb.length)m.ls=null,m.sr=0;else{const c=nb[Math.random()*nb.length|0];m.ls={x:c[0]+.5,y:c[1]+.5}}}if(m.ls){tx=m.ls.x;ty=m.ls.y;spd*=.95}else{tx=m.tx;ty=m.ty;spd*=.7}}else{m.ch=0;if(--m.wt<=0||Math.hypot(m.tx-m.x,m.ty-m.y)<.6){const c2=g.cells[Math.random()*g.cells.length|0];m.tx=c2[0]+.5;m.ty=c2[1]+.5;m.wt=400}tx=m.tx;ty=m.ty;spd*=.7}
 m.sk=(m.sk||0)+dt;if(m.sk>1.2){if(!see&&Math.hypot(m.x-(m.px||0),m.y-(m.py||0))<.35){const c3=g.cells[Math.random()*g.cells.length|0];m.tx=c3[0]+.5;m.ty=c3[1]+.5;m.wt=400}m.px=m.x;m.py=m.y;m.sk=0}
 let wx=tx,wy=ty;const c0=m.x|0,r0=m.y|0,tc=tx|0,tr=ty|0,ox=m.x,oy=m.y;
 if(!(c0==tc&&r0==tr)&&!(see&&d<4)){const kk=tc+','+tr;if(!m.D||m.dk!=kk||(m.dt-=dt)<=0){m.D=flowMap(tc,tr);m.dk=kk;m.dt=.5}let best=m.D[c0+r0*N],bx=c0,by=r0;for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,-1],[1,-1],[-1,1]]){const X=c0+a,Y=r0+b;if(g.m[Y]&&g.m[Y][X]===0&&(!a||!b||(g.m[r0][X]===0&&g.m[Y][c0]===0))){const q=m.D[X+Y*N];if(q>=0&&(best<0||q<best)){best=q;bx=X;by=Y}}}wx=bx+.5;wy=by+.5}
@@ -2412,7 +2412,7 @@ const nx=hx+T*.06;g.strokeStyle=dim(sk,.65);g.lineWidth=LW;g.beginPath();g.moveT
 <script>
 (function(){try{
 const V={barbara:'Vocês viram o Jorge? Eu só fico calma quando ele tá por perto.',alan:'Foi por pouco, mano. Meu coração tá na boca.',marlon:'Eu nem corri e já tô cansado... quem tá me carregando aqui?',allef:'Relaxa, tava tudo sob controle. Só gritei um pouquinho.',deryck:'Eu aguento mais uma sala. Pode vir.',lucas:'Eu juro que vi uma sombra no corredor. Vocês viram?',joao:'Se o monstro vier, leva um Soco da Sorte.',julia:'Cadê o João Lucas? Eu não gosto de ficar longe dele.',laura:'Eu só quero sair dessa escola e comer um pastel.',isaac:'Mantém a calma, parceiro. Eu cuido dos curativos.',lidia:'Alunos, respirem fundo. A professora aqui já viu coisa pior.',jorge:'Mais uma sala. Aguenta firme, Jorge.'};
-const SOLO={barbara:'Jorge... se você tá me ouvindo, eu tô indo te encontrar.'};
+const SOLO={barbara:['Jorge... se você tá me ouvindo, eu tô indo te encontrar.','Jorge, eu juro que vou achar você nessa escola.','Eu sinto que você tá perto, Jorge. Só aguenta mais um pouco.']},SOLOG=[n=>'Sala '+n+'. O elevador desce e o medo sobe.',n=>'Mais uma sala. Respira fundo e confere o corredor.',n=>'Eu não sei o que tem lá fora, mas eu vou sair daqui.',n=>'Cada porta que abre é uma que não volta a fechar.'];
 const RJB=[[['jorge','Bárbara... você tá bem? Deixa eu ver se você se machucou.'],['barbara','Tô bem, amor. Porque você tava comigo.'],['jorge','Eu atravesso essa escola mil vezes se for pra te ver sair viva.'],['barbara','Então promete que depois a gente vai tomar um sorvete, só nós dois.'],['jorge','Prometo. Eu te amo, Bárbara.'],['barbara','Eu te amo mais, Jorge. Agora segura a minha mão.']],
 [['barbara','Jorge, meu coração tá mais acelerado que o monstro correndo.'],['jorge','O meu também... mas não é de medo, é de você.'],['barbara','Bobo. Fica pertinho de mim até a porta abrir?'],['jorge','Até a porta, até a saída, até o fim da vida.'],['barbara','Se a gente sair daqui, eu quero te dar um beijo bem demorado.'],['jorge','Então vamos sair. Eu não perco esse beijo por nada.']]];
 const PAIR={'joao|julia':[['joao','Júlia, fica atrás de mim, tá?'],['julia','Sempre fico, meu herói. Mas dessa vez eu também vou te proteger.'],['joao','Hehe, combinado, minha princesa.']],
@@ -2424,8 +2424,8 @@ const PAIR={'joao|julia':[['joao','Júlia, fica atrás de mim, tá?'],['julia','
 'isaac|jorge':[['jorge','Isaac, mano, nossa dupla é braba demais.'],['isaac','Tamo junto, parceiro. Bora ver quem aposta mais na próxima sala.']]};
 const nm=id=>{const c=CH.find(x=>x.id==id);return c?c.n:id},col=id=>'hsl('+([...id].reduce((a,c)=>a+c.charCodeAt(0)*7,0)%360)+',70%,65%)';
 let rot=0;
-window.nxDlgLines=function(){let ids=[...new Set(typeof mp!='undefined'&&mp?Object.values(PL).map(p=>p.ch):[U.sel])];if(!ids.length)return[];
-if(ids.length==1)return[[ids[0],SOLO[ids[0]]||V[ids[0]]]];
+window.nxDlgLines=function(rn){let ids=[...new Set(typeof mp!='undefined'&&mp?Object.values(PL).map(p=>p.ch):[U.sel])];if(!ids.length)return[];
+if(ids.length==1){const id=ids[0],pool=[].concat(SOLO[id]||[],V[id]||[],SOLOG.map(f=>f(rn||'')));let ln;for(let t=0;t<9;t++){ln=pool[Math.random()*pool.length|0];if(ln!==window.__lastDl)break}window.__lastDl=ln;return[[id,ln]]}
 const L=[],has=i=>ids.includes(i),pick=a=>a[Math.random()*a.length|0],push=(a,rom)=>a.forEach(l=>L.push([l[0],l[1],rom]));
 if(has('jorge')&&has('barbara')){push(RJB[rot++%2],1)}
 let rest=ids.filter(i=>!(has('jorge')&&has('barbara')&&(i=='jorge'||i=='barbara')));
@@ -2442,7 +2442,7 @@ const show=()=>{if(i>=L.length)return fin();const l=L[i++];txt=l[1]||'Bora pra p
 ti=setInterval(()=>{p.textContent=txt.slice(0,++k);if(k>=txt.length){clearInterval(ti);tm=setTimeout(show,2300)}},32)};
 box.onclick=()=>{const p=box.querySelector('p');if(p.textContent.length<txt.length){clearInterval(ti);clearTimeout(tm);p.textContent=txt;tm=setTimeout(show,1800)}else{clearTimeout(tm);show()}};
 setTimeout(()=>{if(end)return;S.appendChild(box);show()},900)};
-if(typeof enter=='function'){const _e=enter;enter=function(n,cb){let L=[];try{if(n>1)L=nxDlgLines()}catch(e){}if(!L.length)return _e(n,cb);_e(n,()=>{show('sElev');nxRun(L,cb)})}}
+if(typeof enter=='function'){const _e=enter;enter=function(n,cb){const ttl=()=>{try{$('elT').textContent='SALA '+n+' — '+TH[(n-1)%5].n}catch(e){}};ttl();let L=[];try{if(n>1)L=nxDlgLines(n)}catch(e){}if(!L.length)return _e(n,cb);_e(n,()=>{show('sElev');ttl();nxRun(L,cb)})}}
 }catch(e){console.warn(e)}})();
 </script>
 <script>(function(){try{
@@ -3516,6 +3516,7 @@ const NOTES=[
 ['Bem-vindo ao Francisco Domingos da Silva: Horror',['Ligue os geradores, ache o código e fuja do monstro.','Aqui você vai receber as novidades de cada atualização e os avisos dos criadores.']]];
 NOTES.unshift(['Novidades: Natal e geradores novos',['Evento de Natal na escola até 26/12: menu, tela e luzes natalinas, mantendo o clima de analog horror. Depois disso o jogo volta ao normal.','Contagem regressiva do evento no canto do menu inicial.','Geradores redesenhados: agora são 5 minigames diferentes (calibrar, religar fios, sequência de energia, disjuntores e painel numérico), sorteados sem repetir em seguida.','Presentes de Natal: pegue no chão, arremesse para o colega mais próximo (ou abra sozinho). Pode vir item, escudo ou 200 moedas!','Skins na Barraca de Almas (botão Skins): 6 skins de Natal por 600 moedas cada, e os outros jogadores veem a sua no multiplayer.','Todos os personagens ganharam gorro de Natal durante o evento.','Mapa de Natal: pisca-pisca nas paredes, árvores enfeitadas, bonecos de neve e bengalas doces.','Inventário: botão Inventário no menu e no lobby, com Personagens, Minhas skins e Loja de skins (skins de admin só para admins).','Novo sobrevivente: Nicolas (conta NicolasPlays).','Multiplayer: corpo no chão quando alguém cai, Isaac não cura mais quem está caído, telas mais claras e monstro dividindo a perseguição.','Flappy Bird refeito com moedas que tiram 1s.','Metas por sala: sozinho 1 gerador e 1 PC; no multiplayer 2 geradores e 1 PC. Sala 10: +1 gerador. Sala 17: 4 geradores e 2 PCs. Sala 28: 5 geradores e 3 PCs. Não precisa mais limpar os quadros para usar o elevador.','Multiplayer e sala redesenhados, painel de status novo e ícones desenhados no lugar dos emojis.','Item novo - Doce Escondido: te deixa invisível por 9 segundos (aparece a barrinha do tempo).','Item novo - Doce Triplo: 3 jujubas no mesmo item. Vermelha cura 30 de vida, verde dá velocidade e azul dá escudo e fôlego.','Multiplayer: mais servidores de conexão, atualização de posição mais rápida e o monstro agora divide a perseguição por igual entre todos, sem favorecer o anfitrião.']]);
 NOTES.unshift(['Novidades: a escola agora parece uma escola',['Mapa refeito do zero: acabou o clima de Backrooms. Agora são corredores largos, saguão central com a escada, e salas de aula com porta, uma em cada lado dos corredores.','Salas de aula com carteiras, cadeiras e lousa. Cada tema muda o interior das salas: ginásio com salas ligadas, refeitório com mesas, biblioteca com estantes e caldeira com colunas e canos.','Algumas salas têm porta ligando uma na outra, bom para despistar o monstro.','Geradores mais fáceis de achar: ficam nos corredores, encostados na parede, com uma luz vermelha piscando em cima (fica verde quando você liga).','Com a opção de dicas ligada, a tela mostra a seta e a distância até o gerador mais perto.','Armários agora ficam nos corredores, como numa escola de verdade.','O mapa continua grande. A Diretoria segue no canto de baixo e o elevador continua no ponto mais longe.']]);
+NOTES.unshift(['Mega update: Loja do Jorge, Pesquisas e Trinkets',['A Loja agora é a Loja do Jorge: ele fica sentado numa cadeira ao lado da barraca, olhando pros lados, desconfiado.','Botão Fofoca: o Jorge conta rumores sobre atualizações futuras, ideias descartadas e teorias sobre a escola. Sempre tem uma fofoca nova.','Novo botão Pesquisas, no menu e no lobby: toda vez que um monstro te vê, você ganha 5% de pesquisa sobre ele. Com 100% você ganha o trinket dele.','Trinkets: 5 trinkets com símbolo desenhado, e você equipa 2 por vez (botão Trinkets).','Doce do Jorge (Corrupted Jorge): aparecem mais doces de extração e kits médicos no mapa.','Chave da Bárbara (Corpo da Eliete): o monstro nunca chega perto de você e o armário mais próximo fica sempre marcado.','Coração Rachado do Marlon (Experimento 9173819): você fica com 1 de vida e ultra lento. Boa sorte.','Apito da Lídia (Killer Lídia): correr gasta bem menos fôlego e ele volta muito mais rápido.','Seringa do Isaac (Sombra de Satã): você regenera vida aos poucos.','Correção: ao ir para a próxima sala, o elevador mostrava Sala 1 e repetia sempre o mesmo diálogo da Bárbara. Agora mostra a sala certa e os diálogos variam.']]);
 const key='mailread';
 const mails=()=>{const a=[];NOTES.forEach((n,i)=>a.push({id:(i==NOTES.length-1?'wel':'upd'+i+'-'+VER),from:'Equipe do jogo',title:n[0]+(i==0?' (versão '+VER+')':''),body:n[1],t:0,sys:1}));return((DB.mail||[]).concat(a))};
 const rd=()=>(U&&U.read)||[];const unread=()=>U?mails().filter(m=>!rd().includes(m.id)).length:0;
@@ -4527,5 +4528,137 @@ if(hat=='santa'||hat=='dark'){const r=hat=='dark'?'#6a0a14':'#c81e2a';path([[hx-
  L([[hx-.058,hy+.069],[hx,hy+.078],[hx+.058,hy+.069]],.022,'#f2f0ea');E(hx+.089,hy+.064,.015,.015,'#fff')}
 g.restore()};
 })();
+</script>
+<script>(function(){try{
+/* ===== MEGA UPDATE: Loja do Jorge, Pesquisas e Trinkets ===== */
+const X='xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"';
+const TRK={
+doce:{n:'Doce do Jorge',m:'jorge',d:'Mais doces de extração e kits médicos aparecem no mapa.',svg:'<svg '+X+'><path d="M5 21l15 8v6l-15 8zM59 21l-15 8v6l15 8z" fill="#ff9ac0" stroke="#6a1730" stroke-width="2" stroke-linejoin="round"/><ellipse cx="32" cy="32" rx="17" ry="13" fill="#e8344f" stroke="#5a0f1f" stroke-width="2.5"/><path d="M21 25c5 3 12 10 19 14M27 21c5 2 11 8 16 12" stroke="#ffd6df" stroke-width="3" stroke-linecap="round" fill="none"/><ellipse cx="26" cy="26" rx="4" ry="2.4" fill="#fff" opacity=".6"/><circle cx="48" cy="48" r="10" fill="#fff" stroke="#5a0f1f" stroke-width="2"/><path d="M48 42v12M42 48h12" stroke="#d01818" stroke-width="4" stroke-linecap="round"/></svg>'},
+chave:{n:'Chave da Bárbara',m:'eliete',d:'O monstro nunca chega perto de você e o armário mais próximo fica sempre marcado.',svg:'<svg '+X+'><path d="M32 30C12 19 13 3 25 3c4 0 7 3 7 7 0-4 3-7 7-7 12 0 13 16-7 27z" fill="#f2c14e" stroke="#6b4a08" stroke-width="2.5" stroke-linejoin="round"/><circle cx="32" cy="14" r="3.2" fill="#6b4a08"/><rect x="29" y="28" width="6" height="30" rx="2" fill="#f2c14e" stroke="#6b4a08" stroke-width="2.2"/><path d="M35 42h8v5h-8zM35 51h6v5h-6z" fill="#f2c14e" stroke="#6b4a08" stroke-width="2.2" stroke-linejoin="round"/><path d="M20 10c1-4 4-5 6-4" stroke="#fff6cf" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg>'},
+coracao:{n:'Coração Rachado do Marlon',m:'exp',d:'Você fica com 1 de vida e ultra lento. Só para os corajosos.',svg:'<svg '+X+'><path d="M32 58C7 40 5 17 19 12c6-2 10 2 13 7 3-5 7-9 13-7 14 5 12 28-13 46z" fill="#6f7d99" stroke="#1d2436" stroke-width="2.6" stroke-linejoin="round"/><path d="M36 13l-7 13 8 6-8 14" fill="none" stroke="#141a2a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 30c-4 6-4 10 0 11s4-5 0-11z" fill="#8fd6ff" stroke="#1d5a80" stroke-width="1.4"/><path d="M20 20c2-3 5-3 7-2" stroke="#b9c4dc" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>'},
+apito:{n:'Apito da Lídia',m:'lidia',d:'Correr gasta bem menos fôlego e ele volta muito mais rápido.',svg:'<svg '+X+'><path d="M6 24h30v18H6z" fill="#e08a2e" stroke="#5a3008" stroke-width="2.5" stroke-linejoin="round"/><circle cx="42" cy="38" r="15" fill="#e08a2e" stroke="#5a3008" stroke-width="2.5"/><circle cx="42" cy="38" r="8" fill="#3a1d06"/><circle cx="44" cy="36" r="4.5" fill="#f6efe0"/><rect x="15" y="17" width="12" height="7" rx="1.5" fill="#c97418" stroke="#5a3008" stroke-width="2"/><circle cx="53" cy="15" r="4.2" fill="none" stroke="#bbb" stroke-width="2.4"/><path d="M9 28h20" stroke="#ffd59a" stroke-width="2.4" stroke-linecap="round"/></svg>'},
+seringa:{n:'Seringa do Isaac',m:'sat',d:'Você regenera vida aos poucos enquanto está vivo.',svg:'<svg '+X+'><g transform="rotate(-45 32 32)"><rect x="17" y="25" width="28" height="14" rx="2.5" fill="#dfe8ee" stroke="#2a3a44" stroke-width="2.4"/><rect x="21" y="29" width="15" height="6" fill="#6dffa4"/><path d="M17 32H9M7 24v16" stroke="#2a3a44" stroke-width="3.4" stroke-linecap="round"/><rect x="45" y="29" width="7" height="6" fill="#9aa8b0" stroke="#2a3a44" stroke-width="2"/><path d="M52 32h10" stroke="#9aa8b0" stroke-width="2.6" stroke-linecap="round"/><path d="M25 26v-3M30 26v-3M35 26v-3M40 26v-3" stroke="#2a3a44" stroke-width="1.6" stroke-linecap="round"/></g></svg>'}};
+const MON=['jorge','eliete','exp','lidia','sat'],TOF={jorge:'doce',eliete:'chave',exp:'coracao',lidia:'apito',sat:'seringa'};
+const IC={
+res:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M15 15l6 6" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/><path d="M6.5 11.5l2.2-3 2 2 2.6-3.4" fill="none" stroke="#ff6a6a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+trk:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7 2l5 6 5-6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="15.5" r="6.5" fill="#2a1215" stroke="#fff" stroke-width="2"/><path d="M12 11l3.2 4.5L12 20l-3.2-4.5z" fill="#ff6a6a" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg>',
+fof:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2 3h13a2 2 0 012 2v6a2 2 0 01-2 2H8l-4 3v-3H2a2 2 0 01-2-2V5a2 2 0 012-2z" fill="#fff" transform="translate(1 0)"/><path d="M10 11h10a2 2 0 012 2v4a2 2 0 01-2 2h-1v3l-4-3h-5a2 2 0 01-2-2v-4a2 2 0 012-2z" fill="#e8902a" stroke="#3a1f1f" stroke-width="1"/><circle cx="6" cy="8" r="1.1" fill="#3a1f1f"/><circle cx="9.5" cy="8" r="1.1" fill="#3a1f1f"/><circle cx="13" cy="8" r="1.1" fill="#3a1f1f"/></svg>'};
+const du=s=>'url("data:image/svg+xml,'+encodeURIComponent(s)+'")';
+const ac=()=>{U.res=U.res||{};U.tk=U.tk||[];U.eq=U.eq||[];const mg=a=>a.map(x=>x=='olho'?'seringa':x);U.tk=mg(U.tk);U.eq=mg(U.eq);return U};
+const has=id=>!!(U&&U.eq&&U.tk&&U.eq.includes(id)&&U.tk.includes(id));
+window.nxHas=has;
+/* ---- pesquisa ---- */
+function addRes(k,n){ac();const t=TOF[k];if(!t)return;const o=U.res[k]||0;if(o>=100)return;U.res[k]=Math.min(100,o+n);let tx='Pesquisa: '+(MN[k]||k)+' '+U.res[k]+'%';
+if(U.res[k]>=100&&!U.tk.includes(t)){U.tk.push(t);tx='Pesquisa completa! Trinket desbloqueado: '+TRK[t].n;try{beep(880,.15,'square',.2);setTimeout(()=>beep(1175,.25,'square',.2),160)}catch(e){}}
+sv();try{msg(tx)}catch(e){}}
+window.nxSee=function(m,TP){try{const g=G;if(!g||!m.kind||!U||!(TP===g||Math.hypot(TP.x-g.x,TP.y-g.y)<.05))return;const t=g.t,l=m._sl;m._sl=t;if(l!==undefined&&t-l<3)return;addRes(m.kind,5)}catch(e){}};
+/* ---- efeitos dos trinkets ---- */
+const _lr=loadRoom;loadRoom=function(n){_lr(n);try{const g=G;if(!g||!U)return;ac();
+if(has('doce')){const r=mul(g.seed*3+n*17);g.F.forEach(f=>f.items.forEach(o=>{if(o.k!='k'&&o.k!='x'&&r()<.6)o.k=r()<.5?'k':'x'}))}
+const eq=U.eq.filter(id=>U.tk.includes(id));if(eq.length)setTimeout(()=>{if(G===g&&!g.over)msg('Trinkets: '+eq.map(id=>TRK[id].n).join(' + '))},2900)}catch(e){console.error(e)}};
+let NL=null;const AR='↑↗→↘↓↙←↖',arw=(g,o)=>AR[((Math.round((Math.atan2(o.y-g.y,o.x-g.x)-g.a)/(Math.PI/4))%8)+8)%8];
+const _u=upd;upd=function(dt){const g=G,bar=!!(g&&!g.over&&U&&has('chave')&&!mp),pre=bar?g.mons.map(m=>[m.x,m.y]):null;_u(dt);
+try{if(!g||g!==G||g.over||!U){NL=null;return}
+if(bar&&pre.length===g.mons.length){g.mons.forEach((m,i)=>{const p=pre[i],d0=Math.hypot(p[0]-g.x,p[1]-g.y),d1=Math.hypot(m.x-g.x,m.y-g.y);if(d1<12&&d1<d0){m.x=p[0];m.y=p[1];if(!(m.stun>0)&&d1<9){const ax=(m.x-g.x)/(d1||1),ay=(m.y-g.y)/(d1||1);mv(m,ax*2.4*dt,ay*2.4*dt,.22)}}})}
+if(has('chave')&&!g.hid){let b=null,bd=1e9;g.lk.forEach(o=>{if(o.occ)return;const d=Math.hypot(o.x-g.x,o.y-g.y);if(d<bd){bd=d;b=o}});NL=b}else NL=null;
+if(has('seringa')&&g.hp>0)g.hp=Math.min(100,g.hp+dt);if(has('coracao'))g.hp=Math.min(g.hp,1);
+if(has('apito')&&g.c&&g.c.st>0)g.sta=Math.min(g.c.st,g.sta+(g.rn?12:26)*dt)}catch(e){}};
+const _mf=moveFx;moveFx=function(g,dt,rn){if(U&&has('coracao')){g.tvx=(g.tvx||0)*.3;g.tvy=(g.tvy||0)*.3}return _mf(g,dt,rn)};
+const _lk=lk3;lk3=function(e,P){_lk(e,P);try{if(NL===e){const p=P(e.x,e.y,1.05);if(p&&p[2]>.1){const rr=Math.max(3,.05*cv.height/p[2]),on=((G.t*2)%2)<1?'#6dffa4':'#2fbf6a';cx.save();cx.globalAlpha=Math.max(cx.globalAlpha,.9);if(opt('gq')>=2){cx.shadowColor=on;cx.shadowBlur=16}cx.fillStyle=on;cx.beginPath();cx.moveTo(p[0],p[1]-rr*.4);cx.lineTo(p[0]-rr*1.4,p[1]-rr*2.8);cx.lineTo(p[0]+rr*1.4,p[1]-rr*2.8);cx.closePath();cx.fill();cx.restore()}}}catch(er){}};
+const _nh=window.nxHud;window.nxHud=function(g){let h=_nh(g);try{const a=[];if(has('chave')&&NL)a.push('Armário: '+arw(g,NL)+' '+Math.round(Math.hypot(NL.x-g.x,NL.y-g.y))+'m');
+if(a.length)h+='<span class="nh">'+a.join(' · ')+'</span>'}catch(e){}return h};
+/* ---- painel Pesquisas / Trinkets ---- */
+const css=document.createElement('style');css.textContent=`#nxo{position:fixed;inset:0;z-index:330;display:none;align-items:center;justify-content:center;background:#000e;font-family:Georgia,serif}#nxo>div{width:min(720px,96vw);height:min(520px,94vh);display:flex;flex-direction:column;background:linear-gradient(#2a1a1a,#140a0a);border:2px solid #8d1c26;border-radius:12px;color:#eee;overflow:hidden}
+#nxo .nxh{display:flex;gap:8px;align-items:center;padding:8px 10px;background:#0006}#nxo .nxh b{flex:1;font-size:15px;letter-spacing:1px;text-transform:uppercase;color:#ffd6d6}#nxo .nxh button{padding:8px 12px;border-radius:8px;border:2px solid #4a1a1e;background:#2a1215;color:#ddd;font:bold 13px Georgia;cursor:pointer}#nxo .nxh button.on{background:#8d1c26;color:#fff;border-color:#e06a6a}
+#nxb{flex:1;overflow:auto;padding:10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;align-content:start}#nxb .cd{background:#ffffff10;border:2px solid #5a2a2e;border-radius:10px;padding:8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}#nxb .cd.ok{border-color:#7cff9a}#nxb .cd b{font-size:13px}#nxb .cd small{color:#ffcf8a;font-size:11px;line-height:1.3}#nxb .cd canvas{width:90px;height:100px;border-radius:8px}#nxb .cd svg{width:64px;height:64px}
+#nxb .bar{width:100%;height:10px;border-radius:6px;background:#000a;border:1px solid #5a2a2e;overflow:hidden}#nxb .bar i{display:block;height:100%;background:linear-gradient(90deg,#8d1c26,#ff5a5a)}#nxb .bar.f i{background:linear-gradient(90deg,#1f8a4a,#7cff9a)}#nxb button{width:100%;padding:7px;border-radius:7px;border:2px solid #300;background:#8d1c26;color:#fff;font:bold 12px Georgia;cursor:pointer}#nxb button:disabled{background:#333;color:#999}
+#nxb .slots{grid-column:1/-1;display:flex;gap:12px;justify-content:center}#nxb .slot{width:84px;height:84px;border:2px dashed #8d1c26;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:11px;color:#a88;background:#0005}#nxb .slot.f{border-style:solid;border-color:#7cff9a}#nxb .slot svg{width:64px;height:64px}
+#nxrow{display:flex;gap:8px}.nxmb{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 12px;border-radius:12px;border:2px solid #5a2a2e;background:linear-gradient(#3a1f1f,#241212);color:#fff;font:bold 14px Georgia;cursor:pointer}.nxmb svg{width:22px;height:22px}
+#lx #xR:before{background-image:${du(IC.res)}}#lx #xT:before{background-image:${du(IC.trk)}}
+#jShop{display:none;gap:10px;align-items:center;justify-content:center;width:min(780px,96vw);margin:4px auto 8px;flex-wrap:wrap}#jShop canvas{width:min(360px,94vw);height:auto;border:2px solid #5a2a2e;border-radius:10px;background:#0a0507}#jSide{flex:1;min-width:210px;display:flex;flex-direction:column;gap:8px}
+#jBub{position:relative;background:#e9e1d1;color:#2b1d22;border-radius:12px;padding:10px 12px;font:italic 14px/1.35 Georgia,serif;min-height:78px;text-align:left}#jBub:before{content:'';position:absolute;left:-9px;top:22px;border:9px solid transparent;border-right-color:#e9e1d1;border-left:0}#jBub b{display:block;font-style:normal;font-size:11px;letter-spacing:1px;color:#8d1c26;text-transform:uppercase;margin-bottom:3px}
+#jGos{display:flex;align-items:center;justify-content:center;gap:8px;padding:10px;border-radius:10px;border:2px solid #300;background:linear-gradient(#b52a3a,#7a1420);color:#fff;font:bold 15px Georgia;cursor:pointer}#jGos svg{width:22px;height:22px}`;
+document.head.appendChild(css);
+document.body.insertAdjacentHTML('beforeend','<div id="nxo"><div><div class="nxh"><b id="nxt">Pesquisas</b><button data-t="r">Pesquisas</button><button data-t="t">Trinkets</button><button id="nxx">Fechar</button></div><div id="nxb"></div></div></div>');
+let tab='r';
+function drawMon(cvs,k,seen){const c=cvs.getContext('2d');const bg=c.createRadialGradient(45,60,4,45,60,70);bg.addColorStop(0,'#2a1214');bg.addColorStop(1,'#050204');c.fillStyle=bg;c.fillRect(0,0,cvs.width,cvs.height);try{p2art(c,45,98,96,k,{t:1,ph:2,rev:.95,sp:0,hd:0,nm:''})}catch(e){c.fillStyle='#fff6';c.font='40px Georgia';c.textAlign='center';c.fillText('?',45,64)}cvs.style.filter=seen?'none':'brightness(0) contrast(2)'}
+function render(){ac();const B=document.getElementById('nxb');B.innerHTML='';document.getElementById('nxt').textContent=tab=='r'?'Pesquisas':'Trinkets';document.querySelectorAll('#nxo .nxh button[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t==tab));
+if(tab=='r'){MON.forEach(k=>{const p=U.res[k]||0,t=TRK[TOF[k]],d=document.createElement('div');d.className='cd'+(p>=100?' ok':'');const cv2=document.createElement('canvas');cv2.width=90;cv2.height=100;d.appendChild(cv2);
+d.insertAdjacentHTML('beforeend','<b>'+(p>0?(MN[k]||k):'???')+'</b><div class="bar'+(p>=100?' f':'')+'"><i style="width:'+p+'%"></i></div><small>'+p+'% pesquisado</small><small>'+(p>=100?'Trinket desbloqueado: '+t.n:'Recompensa: '+(p>0?t.n:'???'))+'</small>');B.appendChild(d);drawMon(cv2,k,p>0)})}
+else{const s=document.createElement('div');s.className='slots';for(let i=0;i<2;i++){const id=U.eq[i],e=document.createElement('div');e.className='slot'+(id?' f':'');e.innerHTML=id?TRK[id].svg:'Vazio';s.appendChild(e)}B.appendChild(s);
+Object.keys(TRK).forEach(id=>{const t=TRK[id],own=U.tk.includes(id),on=U.eq.includes(id),d=document.createElement('div');d.className='cd'+(own?' ok':'');d.innerHTML=(own?t.svg:t.svg.replace('<svg ','<svg style="filter:brightness(0) contrast(2)" '))+'<b>'+(own?t.n:'Trinket bloqueado')+'</b><small>'+(own?t.d:'Pesquise 100% de '+(MN[t.m]||t.m)+' para desbloquear.')+'</small>';
+if(own){const b=document.createElement('button');b.textContent=on?'Remover':(U.eq.length>=2?'Slots cheios':'Equipar');b.disabled=!on&&U.eq.length>=2;b.onclick=()=>{if(on)U.eq.splice(U.eq.indexOf(id),1);else if(U.eq.length<2)U.eq.push(id);sv();render()};d.appendChild(b)}B.appendChild(d)})}}
+function openNx(t){if(!U)return;tab=t;render();document.getElementById('nxo').style.display='flex'}
+document.getElementById('nxx').onclick=()=>document.getElementById('nxo').style.display='none';
+document.querySelectorAll('#nxo .nxh button[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;render()});
+/* ---- botoes no menu e no lobby ---- */
+function menuBtns(){const o=document.getElementById('mOut');if(!o||document.getElementById('nxrow'))return;const r=document.createElement('div');r.id='nxrow';r.innerHTML='<button class="nxmb" id="nxR">'+IC.res+'Pesquisas</button><button class="nxmb" id="nxT">'+IC.trk+'Trinkets</button>';o.parentNode.insertBefore(r,o);document.getElementById('nxR').onclick=()=>openNx('r');document.getElementById('nxT').onclick=()=>openNx('t')}
+function lobbyBtns(){const t=document.querySelector('#lx .lxtools')||document.querySelector('#sLobby .hot');if(!t||t.querySelector('.nxrb'))return;[['xR','Pesquisas','r'],['xT','Trinkets','t']].forEach(a=>{const b=document.createElement('button');b.id=a[0];b.className='nxrb';b.textContent=a[1];b.onclick=()=>openNx(a[2]);t.appendChild(b)})}
+menuBtns();lobbyBtns();
+const _mn=menu;menu=function(){const r=_mn.apply(this,arguments);try{menuBtns()}catch(e){}return r};
+const _lb=lobby;lobby=function(){const r=_lb.apply(this,arguments);try{lobbyBtns()}catch(e){}return r};
+/* ---- Loja do Jorge + Fofoca ---- */
+const FOF=[
+"Psiu, chega mais. Ouvi dizer que vem um andar novo: o telhado da escola. Dizem que o vento apaga a lanterna.",
+"Boato do corredor: vão fazer um monstro que troca de forma no meio da sala. Não sei se é verdade, mas eu não dormiria.",
+"Escuta essa: querem abrir uma segunda loja, só de trinkets raros. Não conta pra ninguém que fui eu.",
+"Falaram de um ranking de salas entre amigos, com título pra quem chegar mais longe. Eu já tô treinando em segredo.",
+"Um passarinho me contou que vem um bichinho de estimação pra ajudar a achar gerador. Só não sei se ele é confiável.",
+"Tão pensando num sistema de dia e noite dentro da escola. De dia, um monstro. De noite... deixa pra lá.",
+"Vi um rascunho de uma sala trancada, com um segredo atrás da porta. Eu não abro nem a pau.",
+"Rumor quente: mais um monstro, e esse nem faz barulho. Só aparece atrás de você.",
+"Dizem que mexeram num editor de salas. Se for verdade, a gente vai poder montar o nosso próprio corredor.",
+"Falam que a Diretoria vai pedir senha de duas pessoas no computador. Aí ninguém mais joga sozinho tranquilo.",
+"Sabe o que quase entrou no jogo? Gerador que precisava de gasolina. Descartaram porque ninguém queria carregar galão.",
+"Teve um monstro invisível, mas descartaram porque ninguém via. Sério, acho que ele ainda tá por aí.",
+"Já pensaram em fome no jogo? Tinha uma barrinha de comida. Cortaram. Imagina morrer de fome fugindo de monstro.",
+"Tentaram fazer o Marlon correr de costas. Ficou ainda mais lento, então cortaram. Ele continua sem correr, claro.",
+"Quase teve um modo só de voz, com a tela toda preta. Ficou tão assustador que até eu pedi pra tirar.",
+"A primeira escola era um labirinto sem fim. Parecia as Backrooms demais, aí refizeram do zero. Dou risada até hoje.",
+"Chegaram a desenhar um monstro bonitinho. Descartaram, porque ficou fofo demais pra um jogo de terror.",
+"Minha teoria: o elevador só desce porque a escola não tem saída. Cada sala é um andar mais fundo do mesmo lugar.",
+"Teoria: o Experimento 9173819 era um aluno. Repara que ele imita os jogadores.",
+"A diretora Eliete nunca saiu da escola. O corpo dela é só o começo. O que veio de dentro é outra coisa.",
+"Teoria: a Professora Lídia não virou monstro à força. Ela escolheu ficar, pra proteger alguém.",
+"A Sombra de Satã só te persegue se você encarar. Então a pergunta é: quem encarou primeiro?",
+"Já reparou nos alunos mortos que ficam parados aqui na loja? Todos com um X nos olhos. Coincidência? Não existe coincidência.",
+"Teoria da Bárbara: ela sabe mais da escola do que diz. Toda vez que o elevador abre, ela já tá olhando pro corredor certo.",
+"Reparou que o Corrupted Jorge chora igual criança? Eu tô de olho. Se existe um Jorge corrompido, quem garante que eu sou o original?",
+"Pensa comigo: cada monstro tem uma pesquisa e cada pesquisa dá um trinket. Eles carregam alguma coisa de alguém.",
+"Dizem que os geradores acendem sozinhos de madrugada. Quem liga? Eu não vou perguntar.",
+"Fofoca de amigo: o Marlon nem é ruim, só nunca quis correr. Eu juro que vi ele correndo uma vez. Ninguém acredita.",
+"O código da Diretoria muda a cada sala, mas a letra de quem escreve nunca muda. Quem escreve?",
+"Aquele Alexandre do tutorial some depois da primeira aula. Desconfio que ele sabe de tudo."];
+const GRE=["Psiu... chega mais. Aqui é a Loja do Jorge. Olha pros lados antes de comprar.","Fala baixo. Eu vendo, você leva, e ninguém me viu aqui. Quer uma fofoca?"],BUY="Negócio fechado. Você não me viu aqui, tá?";
+let jT0=0,jLook=0,jInt=0,jTy=0,jOrd=[],jLast=-1,jOn=0,lastOwn=-1;
+const SEQ=[[0,.5],[-1,1.2],[0,.35],[1,1.2],[0,.3],[-1,.45],[1,.45],[0,.9]],STOT=SEQ.reduce((a,b)=>a+b[1],0);
+const tgt=T=>{let t=T%STOT,a=0;for(const s of SEQ){a+=s[1];if(t<a)return s[0]}return 0};
+function jSay(t){clearInterval(jTy);const b=document.getElementById('jBub');b.innerHTML='<b>Jorge</b><span></span>';const sp=b.querySelector('span');let i=0;jTy=setInterval(()=>{sp.textContent=t.slice(0,++i);if(i>=t.length)clearInterval(jTy)},22)}
+function gossip(){if(!jOrd.length){jOrd=FOF.map((_,i)=>i).sort(()=>Math.random()-.5);if(jOrd[jOrd.length-1]===jLast)jOrd.unshift(jOrd.pop())}jLast=jOrd.pop();jSay(FOF[jLast]);try{beep(180,.08,'sine',.12)}catch(e){}}
+function drawJ(T){const cv2=document.getElementById('jCv');if(!cv2)return;const g=cv2.getContext('2d'),W=cv2.width,H=cv2.height,FL=H-26;g.clearRect(0,0,W,H);
+const wl=g.createLinearGradient(0,0,0,FL);wl.addColorStop(0,'#1a0d12');wl.addColorStop(1,'#0e0709');g.fillStyle=wl;g.fillRect(0,0,W,FL);g.fillStyle='#1c1014';g.fillRect(0,FL,W,26);g.fillStyle='#2a1a1e';g.fillRect(0,FL,W,3);
+for(let i=0;i<8;i++){g.fillStyle=i%2?'#e8e0d0':'#b3202c';g.fillRect(10+i*22.5,14,22.5,24);g.beginPath();g.arc(10+i*22.5+11.25,38,11.25,0,Math.PI);g.fill()}
+g.fillStyle='#4a2e1a';g.fillRect(14,38,6,FL-38);g.fillRect(180,38,6,FL-38);
+g.fillStyle='#5a3a20';g.fillRect(10,112,180,FL-112);g.fillStyle='#46301a';for(let i=1;i<4;i++)g.fillRect(10,112+i*8,180,1.5);g.fillStyle='#7a5230';g.fillRect(6,104,188,9);
+g.fillStyle='#2a1810';g.fillRect(48,50,104,26);g.strokeStyle='#8a6a3a';g.lineWidth=2;g.strokeRect(48,50,104,26);g.fillStyle='#f0d9a0';g.font='bold 12px "Courier New",monospace';g.textAlign='center';g.fillText('LOJA DO JORGE',100,67);
+[['#d9a','#a35'],['#9cd','#357'],['#ec7','#a82']].forEach((c,i)=>{const x=30+i*52;g.fillStyle=c[1];g.fillRect(x,84,22,20);g.fillStyle=c[0];g.fillRect(x+2,86,18,6);g.fillStyle='#ccc';g.fillRect(x+6,80,10,5)});
+g.fillStyle='#f6d86a';g.beginPath();g.arc(100,96,5,0,7);g.fill();g.fillStyle='#ffe9a0';g.fillRect(150,96,14,8);g.fillRect(152,92,10,5);
+const lg=g.createRadialGradient(24,50,1,24,50,26);lg.addColorStop(0,'#ffcf6a88');lg.addColorStop(1,'#0000');g.fillStyle=lg;g.fillRect(0,24,60,50);
+const cx2=272,s=130,seat=104,J=CH.find(c=>c.id=='jorge');
+g.fillStyle='#4a2e1a';g.fillRect(cx2-.27*s-3,seat-.5*s,6,.5*s);g.fillRect(cx2+.27*s-3,seat-.5*s,6,.5*s);g.fillStyle='#5a3a20';g.fillRect(cx2-.27*s,seat-.34*s,.54*s,6);g.fillRect(cx2-.27*s,seat-.16*s,.54*s,6);
+g.fillStyle='#4a2e1a';g.fillRect(cx2-.27*s-3,seat,6,FL-seat);g.fillRect(cx2+.27*s-3,seat,6,FL-seat);
+jLook+=(tgt(T)-jLook)*.22;
+g.save();g.beginPath();g.rect(0,0,W,seat+2);g.clip();dk2(g,cx2,seat+.36*s,s,J,{t:jLook,b:0,ph:0});g.restore();
+g.fillStyle='#223';g.fillRect(cx2-.19*s,seat-6,.15*s,16);g.fillRect(cx2+.04*s,seat-6,.15*s,16);g.fillRect(cx2-.19*s,seat+8,.11*s,FL-seat-14);g.fillRect(cx2+.08*s,seat+8,.11*s,FL-seat-14);
+g.fillStyle='#111';g.fillRect(cx2-.23*s,FL-8,.16*s,8);g.fillRect(cx2+.07*s,FL-8,.16*s,8);
+g.fillStyle='#6b4423';g.fillRect(cx2-.27*s,seat+6,.54*s,6);g.fillStyle='#8a5a30';g.fillRect(cx2-.27*s,seat+6,.54*s,2)}
+function jTick(){const sc=document.getElementById('sChars');if(!jOn||!sc||!sc.classList.contains('on')){clearInterval(jInt);jInt=0;jOn=0;return}drawJ((performance.now()-jT0)/1000)}
+function shopUI(m,wasOn){let box=document.getElementById('jShop');if(!box){box=document.createElement('div');box.id='jShop';box.innerHTML='<canvas id="jCv" width="360" height="170"></canvas><div id="jSide"><div id="jBub"></div><button id="jGos">'+IC.fof+'Fofoca</button></div>';const gr=document.getElementById('chG');gr.parentNode.insertBefore(box,gr);document.getElementById('jGos').onclick=gossip}
+if(m!='shop'){box.style.display='none';jOn=0;lastOwn=-1;return}
+box.style.display='flex';document.getElementById('chT').textContent='Loja do Jorge - Moedas: '+U.coins;
+if(!jOn){jOn=1;jT0=performance.now();clearInterval(jInt);jInt=setInterval(jTick,40)}
+const n=U.own?U.own.length:0;if(!wasOn||lastOwn<0)jSay(GRE[Math.random()*GRE.length|0]);else if(n>lastOwn)jSay(BUY);lastOwn=n}
+const _ch=chars;chars=function(m){const wasOn=document.getElementById('sChars').classList.contains('on');const r=_ch.apply(this,arguments);try{shopUI(m,wasOn)}catch(e){console.error(e)}return r};
+}catch(e){console.error('mega update',e)}})();
 </script>
 </body></html>
